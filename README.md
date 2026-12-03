@@ -224,12 +224,6 @@ To run your test suite locally using Rspec:
 bundle exec rspec
 ```
 
-To prepare your environment to listen for your local code changes use Guard instead:
-
-```rb
-bundle exec guard
-```
-
 To test services, we have a spec system that uses the [Webmock](https://github.com/bblimke/webmock) library to stub requests and checks them against service response HTTP format files.
 These HTTP files are stored in the `spec/fixtures` directory.
 

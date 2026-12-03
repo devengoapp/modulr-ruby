@@ -6,8 +6,6 @@ source "https://rubygems.org"
 gemspec
 
 gem "debug", "~> 1.11"
-gem "guard", "~> 2.21"
-gem "guard-rspec", "~> 4.7"
 gem "rake", "~> 13.3"
 gem "rspec", "~> 3.13"
 gem "rubocop", "~> 1.92"
