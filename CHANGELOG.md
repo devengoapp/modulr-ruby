@@ -6,6 +6,10 @@ All notable changes to this gem are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The packaged gem holds only `lib/`, `sig/`, `README.md` and `LICENSE.txt` ([#66](https://github.com/devengoapp/modulr-ruby/pull/66)).
+
 ## [0.1.0] - 2026-11-10
 
 ### Changed
