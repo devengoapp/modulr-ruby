@@ -6,6 +6,10 @@ All notable changes to this gem are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- `Modulr::Error` messages no longer include the HTTP response body.
+
 ### Changed
 
 - The packaged gem holds only `lib/`, `sig/`, `README.md` and `LICENSE.txt` ([#66](https://github.com/devengoapp/modulr-ruby/pull/66)).
