@@ -344,6 +344,7 @@ RSpec.describe Modulr::Client, :unit do
       handler.instance_variable_get(:@block).call(logger)
       expect(logger).to have_received(:filter).with(/("password":)"(\w+)"/, '\1[FILTERED]')
       expect(logger).to have_received(:filter).with(/(Authorization: ).*$/, '\1[FILTERED]')
+      expect(logger).to have_received(:filter).with(/("secret":\s*)"[^"]*"/, '\1"[FILTERED]"')
     end
 
     context "with the default logger" do
@@ -363,6 +364,19 @@ RSpec.describe Modulr::Client, :unit do
         signed = described_class.new(apikey: "key-id", apisecret: "secret", base_url: "https://api.example.test")
 
         expect { signed.get("/test") }.not_to output(/key-id|signature=/).to_stdout
+      end
+
+      it "keeps the webhook secret out of the log, in requests and responses" do
+        stub_request(:post, /test/).to_return(
+          status: 201,
+          body: '{"config":{"secret":"response-secret"}}',
+          headers: { "Content-Type" => "application/json" }
+        )
+        sandbox = described_class.new(apikey: "sandbox-api-key")
+        payload = { config: { secret: "request-secret" } }
+
+        expect { sandbox.post("/test", payload) }.to output(a_string_including('"secret":"[FILTERED]"')).to_stdout
+        expect { sandbox.post("/test", payload) }.not_to output(/request-secret|response-secret/).to_stdout
       end
     end
 

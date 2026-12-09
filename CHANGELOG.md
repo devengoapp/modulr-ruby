@@ -6,6 +6,10 @@ All notable changes to this gem are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- The request logger filters the webhook `secret` in requests and responses.
+
 ### Changed
 
 - The packaged gem holds only `lib/`, `sig/`, `README.md` and `LICENSE.txt` ([#66](https://github.com/devengoapp/modulr-ruby/pull/66)).
