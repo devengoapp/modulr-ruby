@@ -9,6 +9,7 @@ All notable changes to this gem are documented here. The format follows
 ### Security
 
 - The request logger filters the webhook `secret` in requests and responses.
+- The request logger no longer logs headers or bodies by default. Pass `logger_options: { headers: true, bodies: true }` to log them.
 
 ### Changed
 

@@ -43,7 +43,7 @@ module Modulr
                          parser_options: { symbolize_names: true }
         builder.proxy = @proxy if proxy
         if @logger_enabled
-          builder.use @logger_middleware, nil, { headers: true, bodies: true }.merge(@logger_options) do |logger|
+          builder.use @logger_middleware, nil, { headers: false, bodies: false }.merge(@logger_options) do |logger|
             logger.filter(/("password":)"(\w+)"/, '\1[FILTERED]')
             logger.filter(/(Authorization: ).*$/, '\1[FILTERED]')
             logger.filter(/("secret":\s*)"[^"]*"/, '\1"[FILTERED]"')
