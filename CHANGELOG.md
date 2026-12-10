@@ -6,6 +6,10 @@ All notable changes to this gem are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- IDs are percent-encoded when they are placed in request paths, so a value containing `/`, `?` or `#` cannot change the endpoint.
+
 ### Changed
 
 - The packaged gem holds only `lib/`, `sig/`, `README.md` and `LICENSE.txt` ([#66](https://github.com/devengoapp/modulr-ruby/pull/66)).
