@@ -15,8 +15,7 @@ module Modulr
       return @wrapped_error unless @response
 
       wrapped_error_description = "#{@wrapped_error.class}: #{@wrapped_error}"
-      response_description = "Status: #{structured_response[:status]} - Response: '#{structured_response[:body]}'"
-      "#{response_description} (#{wrapped_error_description})"
+      "Status: #{structured_response[:status]} (#{wrapped_error_description})"
     end
 
     private def structured_response
