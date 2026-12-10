@@ -4,7 +4,7 @@ module Modulr
   module API
     class TransactionsService < Service
       def list(account_id:, **opts)
-        response = client.get("/accounts/#{account_id}/transactions", build_query_params(opts))
+        response = client.get("/accounts/#{escape_path_segment(account_id)}/transactions", build_query_params(opts))
         attributes_collection = response.body[:content]
 
         Resources::Transactions::Transactions.new(response, attributes_collection)

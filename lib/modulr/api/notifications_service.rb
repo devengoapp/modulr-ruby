@@ -4,7 +4,7 @@ module Modulr
   module API
     class NotificationsService < Service
       def find(id:, **opts)
-        response = client.get("#{base_notification_url(opts)}/notifications/#{id}")
+        response = client.get("#{base_notification_url(opts)}/notifications/#{escape_path_segment(id)}")
         attributes = response.body
 
         Resources::Notifications::Notification.new(response, attributes)
@@ -36,14 +36,18 @@ module Modulr
           destinations: destinations,
           config: config,
         }
-        response = client.put("#{base_notification_url(opts)}/notifications/#{id}", payload, opts)
+        response = client.put("#{base_notification_url(opts)}/notifications/#{escape_path_segment(id)}", payload, opts)
         attributes = response.body
 
         Resources::Notifications::Notification.new(response, attributes)
       end
 
       protected def base_notification_url(opts)
-        opts[:partner_id] ? "/partners/#{opts[:partner_id]}" : "/customers/#{opts[:customer_id]}"
+        if opts[:partner_id]
+          "/partners/#{escape_path_segment(opts[:partner_id])}"
+        else
+          "/customers/#{escape_path_segment(opts[:customer_id])}"
+        end
       end
     end
   end

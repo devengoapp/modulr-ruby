@@ -10,7 +10,7 @@ module Modulr
           query_parameters[:includePendingTransactions] = opts[:include_pending_transactions]
         end
 
-        response = client.get("/accounts/#{id}", query_parameters)
+        response = client.get("/accounts/#{escape_path_segment(id)}", query_parameters)
         attributes = response.body
 
         Resources::Accounts::Account.new(
@@ -27,14 +27,14 @@ module Modulr
         }
         payload[:externalReference] = opts[:external_reference] if opts[:external_reference]
 
-        response = client.post("/customers/#{customer_id}/accounts", payload, opts)
+        response = client.post("/customers/#{escape_path_segment(customer_id)}/accounts", payload, opts)
         attributes = response.body
 
         Resources::Accounts::Account.new(response, attributes)
       end
 
       def close(account_id:, **opts)
-        client.post("/accounts/#{account_id}/close", nil, opts)
+        client.post("/accounts/#{escape_path_segment(account_id)}/close", nil, opts)
 
         nil
       end
