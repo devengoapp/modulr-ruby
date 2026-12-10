@@ -6,6 +6,8 @@ All notable changes to this gem are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
 ### Security
 
 - `Modulr::Error` messages no longer include the HTTP response body.
@@ -40,5 +42,6 @@ All notable changes to this gem are documented here. The format follows
 
 - Adds `base64` as a runtime dependency, needed from Ruby 3.4 ([#53](https://github.com/devengoapp/modulr-ruby/pull/53)).
 
-[Unreleased]: https://github.com/devengoapp/modulr-ruby/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/devengoapp/modulr-ruby/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/devengoapp/modulr-ruby/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/devengoapp/modulr-ruby/compare/v0.0.49...v0.1.0
