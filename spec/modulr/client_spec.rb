@@ -23,6 +23,15 @@ RSpec.describe Modulr::Client, :unit do
       second_nonce = described_class.idempotency_nonce(key)
       expect(first_nonce).to eq(second_nonce)
     end
+
+    it "uses the given apikey instead of MODULR_APIKEY when one is passed" do
+      stub_modulr_apikey_env_for_idempotency("env-api-key")
+      expected = Base64.urlsafe_encode64(
+        OpenSSL::HMAC.digest(OpenSSL::Digest.new("SHA256"), "given-api-key", "given-key")
+      )
+
+      expect(described_class.idempotency_nonce("given-key", apikey: "given-api-key")).to eq(expected)
+    end
   end
 
   describe "base_url" do
@@ -167,6 +176,19 @@ RSpec.describe Modulr::Client, :unit do
           have_requested(:post, %r{/test}).with do |req|
             modulr_request_query_excludes_idempotency_key?(req)
           end
+        )
+      end
+
+      it "derives the nonce from the client's API key, not MODULR_APIKEY" do
+        stub_modulr_apikey_env_for_idempotency("env-api-key")
+        client_with_key = described_class.new(
+          apikey: "client-api-key", base_url: described_class::SANDBOX_URL, logger_enabled: false
+        )
+
+        client_with_key.post("/test", payload, idempotency_key: idempotency_key)
+
+        expect(WebMock).to have_requested(:post, %r{/test}).with(
+          headers: modulr_idempotency_request_headers(idempotency_key, api_key: "client-api-key")
         )
       end
     end

@@ -71,9 +71,9 @@ module Modulr
       request :put, path, data, options
     end
 
-    def self.idempotency_nonce(idempotency_key)
+    def self.idempotency_nonce(idempotency_key, apikey: ENV["MODULR_APIKEY"])
       digest = OpenSSL::Digest.new("SHA256")
-      hash = OpenSSL::HMAC.digest(digest, ENV["MODULR_APIKEY"], idempotency_key)
+      hash = OpenSSL::HMAC.digest(digest, apikey, idempotency_key)
       Base64.urlsafe_encode64(hash)
     end
 
@@ -126,7 +126,7 @@ module Modulr
       idempotency_key = options.delete(:idempotency_key)
       return unless idempotency_key
 
-      nonce = self.class.idempotency_nonce(idempotency_key)
+      nonce = self.class.idempotency_nonce(idempotency_key, apikey: @apikey)
       headers["x-mod-nonce"] = nonce
       headers["x-mod-retry"] = "true"
     end
