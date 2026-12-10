@@ -15,6 +15,8 @@ All notable changes to this gem are documented here. The format follows
 
 ### Changed
 
+- **Breaking:** `Modulr::Client` requires `base_url` and raises `ArgumentError` when it is missing or `nil`. It no longer defaults to the sandbox, so a production key cannot reach the sandbox by mistake. The `Modulr::Client::BASE_URL` constant is removed.
+
 - The packaged gem holds only `lib/`, `sig/`, `README.md` and `LICENSE.txt` ([#66](https://github.com/devengoapp/modulr-ruby/pull/66)).
 
 ## [0.1.0] - 2026-11-10
