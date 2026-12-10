@@ -10,6 +10,7 @@ All notable changes to this gem are documented here. The format follows
 
 - The request logger filters the webhook `secret` in requests and responses.
 - The request logger no longer logs headers or bodies by default. Pass `logger_options: { headers: true, bodies: true }` to log them.
+- IDs are percent-encoded when they are placed in request paths, so a value containing `/`, `?` or `#` cannot change the endpoint.
 
 ### Changed
 

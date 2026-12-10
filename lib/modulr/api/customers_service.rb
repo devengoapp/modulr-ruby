@@ -6,7 +6,7 @@ module Modulr
   module API
     class CustomersService < Service
       def find(id:)
-        response = client.get("/customers/#{id}")
+        response = client.get("/customers/#{escape_path_segment(id)}")
         attributes = response.body
 
         Resources::Customers::Customer.new(response, attributes)
