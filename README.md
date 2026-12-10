@@ -37,7 +37,7 @@ client = Modulr::Client.new(
 )
 ```
 
-`logger_options` are merged over `{ headers: true, bodies: true }`. The middleware is initialized as `Middleware.new(app, nil, options)` and receives the existing password filter block. Set `logger_enabled: false` to skip logging.
+By default only the request line and status are logged. `logger_options` are merged over `{ headers: false, bodies: false }`, so pass `logger_options: { headers: true, bodies: true }` to log headers and bodies. The middleware is initialized as `Middleware.new(app, nil, options)` and receives the existing password filter block. Set `logger_enabled: false` to skip logging.
 
 ### Customers
 

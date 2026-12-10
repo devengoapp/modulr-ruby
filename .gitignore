@@ -16,6 +16,7 @@
 .idea
 *.iml
 out
+.vscode
 
 # Ignore Mac OS metadata files
 .DS_Store

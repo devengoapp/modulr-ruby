@@ -355,30 +355,68 @@ RSpec.describe Modulr::Client, :unit do
         Faraday::Response::Json,
         Faraday::Response::Logger,
       ])
-      expect(handler.instance_variable_get(:@args)).to eq([nil, { headers: true, bodies: true }])
+      expect(handler.instance_variable_get(:@args)).to eq([nil, { headers: false, bodies: false }])
 
       handler.instance_variable_get(:@block).call(logger)
       expect(logger).to have_received(:filter).with(/("password":)"(\w+)"/, '\1[FILTERED]')
       expect(logger).to have_received(:filter).with(/(Authorization: ).*$/, '\1[FILTERED]')
+      expect(logger).to have_received(:filter).with(/("secret":\s*)"[^"]*"/, '\1"[FILTERED]"')
     end
 
     context "with the default logger" do
+      it "logs neither headers nor bodies" do
+        stub_request(:post, /test/).to_return(
+          status: 201,
+          body: '{"config":{"secret":"response-secret"}}',
+          headers: { "Content-Type" => "application/json" }
+        )
+        sandbox = described_class.new(apikey: "sandbox-api-key", base_url: described_class::SANDBOX_URL)
+
+        expect { sandbox.post("/test", { config: { secret: "request-secret" } }) }.not_to output(
+          /sandbox-api-key|request-secret|response-secret|Authorization/
+        ).to_stdout
+      end
+    end
+
+    context "with headers and bodies logged" do
       before do
         stub_request(:get, /test/)
           .to_return(status: 200, body: "{}", headers: { "Content-Type" => "application/json" })
       end
 
       it "keeps the sandbox API key out of the log" do
-        sandbox = described_class.new(apikey: "sandbox-api-key", base_url: described_class::SANDBOX_URL)
+        sandbox = described_class.new(
+          apikey: "sandbox-api-key", base_url: described_class::SANDBOX_URL,
+          logger_options: { headers: true, bodies: true }
+        )
 
         expect { sandbox.get("/test") }.to output(a_string_including("Authorization: [FILTERED]")).to_stdout
         expect { sandbox.get("/test") }.not_to output(/sandbox-api-key/).to_stdout
       end
 
       it "keeps the signature out of the log" do
-        signed = described_class.new(apikey: "key-id", apisecret: "secret", base_url: "https://api.example.test")
+        signed = described_class.new(
+          apikey: "key-id", apisecret: "secret", base_url: "https://api.example.test",
+          logger_options: { headers: true, bodies: true }
+        )
 
         expect { signed.get("/test") }.not_to output(/key-id|signature=/).to_stdout
+      end
+
+      it "keeps the webhook secret out of the log, in requests and responses" do
+        stub_request(:post, /test/).to_return(
+          status: 201,
+          body: '{"config":{"secret":"response-secret"}}',
+          headers: { "Content-Type" => "application/json" }
+        )
+        sandbox = described_class.new(
+          apikey: "sandbox-api-key", base_url: described_class::SANDBOX_URL,
+          logger_options: { headers: true, bodies: true }
+        )
+        payload = { config: { secret: "request-secret" } }
+
+        expect { sandbox.post("/test", payload) }.to output(a_string_including('"secret":"[FILTERED]"')).to_stdout
+        expect { sandbox.post("/test", payload) }.not_to output(/request-secret|response-secret/).to_stdout
       end
     end
 
@@ -394,7 +432,7 @@ RSpec.describe Modulr::Client, :unit do
           Faraday::Response::Json,
           logger_middleware,
         ])
-        expect(handler.instance_variable_get(:@args)).to eq([nil, { headers: true, bodies: true, log_level: :debug }])
+        expect(handler.instance_variable_get(:@args)).to eq([nil, { headers: false, bodies: false, log_level: :debug }])
 
         handler.instance_variable_get(:@block).call(logger)
         expect(logger).to have_received(:filter).with(/("password":)"(\w+)"/, '\1[FILTERED]')

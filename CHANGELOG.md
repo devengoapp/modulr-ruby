@@ -6,6 +6,13 @@ All notable changes to this gem are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- `Modulr::Error` messages no longer include the HTTP response body.
+- The request logger filters the webhook `secret` in requests and responses.
+- The request logger no longer logs headers or bodies by default. Pass `logger_options: { headers: true, bodies: true }` to log them.
+- IDs are percent-encoded when they are placed in request paths, so a value containing `/`, `?` or `#` cannot change the endpoint.
+
 ### Changed
 
 - **Breaking:** `Modulr::Client` requires `base_url` and raises `ArgumentError` when it is missing or `nil`. It no longer defaults to the sandbox, so a production key cannot reach the sandbox by mistake. The `Modulr::Client::BASE_URL` constant is removed.
