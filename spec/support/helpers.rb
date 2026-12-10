@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RSpecSupportHelpers
-  def initialize_client(options = { apikey: "api_key", logger_enabled: false })
+  def initialize_client(options = { apikey: "api_key", base_url: Modulr::Client::SANDBOX_URL, logger_enabled: false })
     Modulr::Client.new(options)
   end
 

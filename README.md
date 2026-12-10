@@ -31,6 +31,7 @@ HTTP logging is enabled by default through `Faraday::Response::Logger`. You can 
 ```rb
 client = Modulr::Client.new(
   apikey: "YOUR_API_KEY",
+  base_url: Modulr::Client::SANDBOX_URL, # required; there is no default
   logger_middleware: CustomMiddleware,
   logger_options: { log_level: :debug }
 )

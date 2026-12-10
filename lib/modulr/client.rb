@@ -13,12 +13,11 @@ module Modulr
     include Modulr::API::Services
 
     SANDBOX_URL = "https://api-sandbox.modulrfinance.com/api-sandbox-token"
-    BASE_URL = SANDBOX_URL
 
     attr_reader :base_url, :origin, :proxy, :username, :logger_enabled, :logger_middleware, :logger_options
 
     def initialize(options = {})
-      @base_url = options[:base_url] || BASE_URL
+      @base_url = required_base_url(options)
       @origin = options[:origin] || default_origin
       @proxy = options[:proxy]
       @apikey = options[:apikey] || ENV["MODULR_APIKEY"]
@@ -27,6 +26,13 @@ module Modulr
       @logger_middleware = options.fetch(:logger_middleware, Faraday::Response::Logger)
       @logger_options = options.fetch(:logger_options, {})
       @services = {}
+    end
+
+    private def required_base_url(options)
+      base_url = options[:base_url]
+      raise ArgumentError, "base_url is required, e.g. Modulr::Client::SANDBOX_URL" unless base_url
+
+      base_url
     end
 
     # The default prints every instance variable, the API key and secret and the proxy credentials included.

@@ -25,6 +25,22 @@ RSpec.describe Modulr::Client, :unit do
     end
   end
 
+  describe "base_url" do
+    it "is required" do
+      expect { described_class.new(apikey: "api_key") }.to raise_error(ArgumentError, /base_url is required/)
+    end
+
+    it "is required when it is nil, such as an unset environment variable" do
+      expect { described_class.new(apikey: "api_key", base_url: nil) }.to raise_error(ArgumentError, /base_url is required/)
+    end
+
+    it "is kept as given" do
+      client = described_class.new(apikey: "api_key", base_url: "https://api.example.test")
+
+      expect(client.base_url).to eq("https://api.example.test")
+    end
+  end
+
   describe "#get" do
     before do
       stub_request(:get, %r{/test})
@@ -326,7 +342,7 @@ RSpec.describe Modulr::Client, :unit do
   end
 
   describe "logger middleware" do
-    let(:client) { described_class.new({ apikey: "api_key" }.merge(options)) }
+    let(:client) { described_class.new({ apikey: "api_key", base_url: described_class::SANDBOX_URL }.merge(options)) }
     let(:options) { {} }
     let(:handlers) { client.connection.builder.handlers }
     let(:logger) { instance_double(Faraday::Logging::Formatter, filter: nil) }
@@ -353,7 +369,7 @@ RSpec.describe Modulr::Client, :unit do
       end
 
       it "keeps the sandbox API key out of the log" do
-        sandbox = described_class.new(apikey: "sandbox-api-key")
+        sandbox = described_class.new(apikey: "sandbox-api-key", base_url: described_class::SANDBOX_URL)
 
         expect { sandbox.get("/test") }.to output(a_string_including("Authorization: [FILTERED]")).to_stdout
         expect { sandbox.get("/test") }.not_to output(/sandbox-api-key/).to_stdout
@@ -402,7 +418,8 @@ RSpec.describe Modulr::Client, :unit do
   describe "#inspect" do
     let(:client) do
       described_class.new(
-        apikey: "the-key", apisecret: "the-secret", proxy: "http://user:proxy-pass@proxy.example", logger_enabled: false
+        apikey: "the-key", apisecret: "the-secret", base_url: described_class::SANDBOX_URL,
+        proxy: "http://user:proxy-pass@proxy.example", logger_enabled: false
       )
     end
 
