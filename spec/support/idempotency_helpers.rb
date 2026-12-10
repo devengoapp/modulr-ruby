@@ -10,7 +10,7 @@ module ModulrSpec
       {
         "Authorization" => api_key,
         "Content-Type" => "application/json",
-        "x-mod-nonce" => Modulr::Client.idempotency_nonce(idempotency_key),
+        "x-mod-nonce" => Modulr::Client.idempotency_nonce(idempotency_key, apikey: api_key),
         "x-mod-retry" => "true",
       }
     end

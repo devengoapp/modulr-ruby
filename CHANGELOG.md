@@ -19,6 +19,10 @@ All notable changes to this gem are documented here. The format follows
 
 - The packaged gem holds only `lib/`, `sig/`, `README.md` and `LICENSE.txt` ([#66](https://github.com/devengoapp/modulr-ruby/pull/66)).
 
+### Fixed
+
+- Idempotency nonces are derived from the client's own API key instead of `MODULR_APIKEY`.
+
 ## [0.1.0] - 2026-11-10
 
 ### Changed
