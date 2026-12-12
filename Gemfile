@@ -8,11 +8,11 @@ gemspec
 gem "debug", "~> 1.11"
 gem "rake", "~> 13.3"
 gem "rspec", "~> 3.13"
-gem "rubocop", "~> 1.92"
+gem "rubocop", "~> 1.93"
 gem "rubocop-performance", "~> 1.26"
 gem "rubocop-rake", "~> 0.7"
-gem "rubocop-rspec", "~> 3.7"
+gem "rubocop-rspec", "~> 3.11"
 # 1.3 requires Ruby 3.3; this gem still supports 3.2.
 gem "simplecov", "~> 1.2.0", require: false
-gem "test-prof", "~> 1.4"
-gem "webmock", "~> 3.36"
+gem "test-prof", "~> 1.7"
+gem "webmock", "~> 4.3"
